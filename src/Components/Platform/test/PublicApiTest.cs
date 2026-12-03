@@ -27,6 +27,7 @@ public class PublicApiTest
     [InlineData(typeof(Storage))]
     [InlineData(typeof(CookieStore))]
     [InlineData(typeof(Navigator))]
+    [InlineData(typeof(Clipboard))]
     [InlineData(typeof(Screen))]
     [InlineData(typeof(ScreenOrientation))]
     public void SharedInstances_CannotBeDisposedByApplicationCode(Type type)
@@ -53,6 +54,7 @@ public class PublicApiTest
             typeof(Url),
             typeof(UrlSearchParams),
             typeof(Navigator),
+            typeof(Clipboard),
             typeof(Screen),
             typeof(ScreenOrientation),
             typeof(Window),

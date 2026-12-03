@@ -1,0 +1,34 @@
+@inject Microsoft.AspNetCore.Components.Platform.IBrowserPlatform Browser
+
+<h2>Clipboard</h2>
+
+<label for="clipboard-text">Text</label>
+<input id="clipboard-text" @bind="text" />
+
+<div>
+    <button id="write-text" @onclick="WriteTextAsync">Write text</button>
+    <button id="read-text" @onclick="ReadTextAsync">Read text</button>
+</div>
+<p id="clipboard-result" role="status" data-run="@runCount">@result</p>
+
+@code {
+    private string text = "";
+    private string result = "No operation has run.";
+    private int runCount;
+
+    private Task WriteTextAsync() => RunAsync("Write text", async () =>
+    {
+        await Browser.Window.Navigator.Clipboard.WriteTextAsync(text);
+        return text;
+    });
+
+    private Task ReadTextAsync() => RunAsync("Read text", async () =>
+        await Browser.Window.Navigator.Clipboard.ReadTextAsync());
+
+    private async Task RunAsync(string operation, Func<Task<string>> run)
+    {
+        result = $"{operation}: {await run()}";
+        // Counts only completed runs, so a test waits for its own click and an exception fails at its step.
+        runCount++;
+    }
+}

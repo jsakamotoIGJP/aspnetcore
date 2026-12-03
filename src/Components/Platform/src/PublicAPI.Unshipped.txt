@@ -76,6 +76,12 @@ Microsoft.AspNetCore.Components.Platform.Navigator.GetLanguagesAsync() -> System
 Microsoft.AspNetCore.Components.Platform.Navigator.GetMaxTouchPointsAsync() -> System.Threading.Tasks.ValueTask<int>
 Microsoft.AspNetCore.Components.Platform.Navigator.GetOnLineAsync() -> System.Threading.Tasks.ValueTask<bool>
 Microsoft.AspNetCore.Components.Platform.Navigator.GetUserAgentAsync() -> System.Threading.Tasks.ValueTask<string!>
+Microsoft.AspNetCore.Components.Platform.Clipboard
+Microsoft.AspNetCore.Components.Platform.Clipboard.ReadTextAsync() -> System.Threading.Tasks.ValueTask<string!>
+Microsoft.AspNetCore.Components.Platform.Clipboard.WriteTextAsync(string! data) -> System.Threading.Tasks.ValueTask
+Microsoft.AspNetCore.Components.Platform.NavigatorClipboardExtensions
+Microsoft.AspNetCore.Components.Platform.NavigatorClipboardExtensions.extension(Microsoft.AspNetCore.Components.Platform.Navigator!)
+Microsoft.AspNetCore.Components.Platform.NavigatorClipboardExtensions.extension(Microsoft.AspNetCore.Components.Platform.Navigator!).Clipboard.get -> Microsoft.AspNetCore.Components.Platform.Clipboard!
 Microsoft.AspNetCore.Components.Platform.OrientationType
 Microsoft.AspNetCore.Components.Platform.OrientationType.Equals(Microsoft.AspNetCore.Components.Platform.OrientationType other) -> bool
 Microsoft.AspNetCore.Components.Platform.OrientationType.OrientationType() -> void
