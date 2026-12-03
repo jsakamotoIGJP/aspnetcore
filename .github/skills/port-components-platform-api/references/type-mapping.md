@@ -21,15 +21,14 @@ overloads, and an enum.
   When it is a number, use that number type, even if the name suggests a time or a size. For
   example, `DOMHighResTimeStamp` is a `double`, so map `DOMHighResTimeStamp?` to `double?`.
   `CookieList` is `sequence<CookieListItem>`, so a returned `CookieList` becomes
-  `ImmutableArray<CookieListItem>`.
-- Map a returned `sequence<T>` or `FrozenArray<T>` to `ImmutableArray<T>`, and a `sequence<T>`
-  parameter to `IEnumerable<T>`. Do not use arrays, `List<T>`, or `IReadOnlyList<T>`. Review chose
-  `ImmutableArray<T>` because its type says that nobody changes the list, as a JavaScript
-  `FrozenArray` does, although most of the repository returns `IReadOnlyList<T>`. Deserialize the
-  value as `T[]` and wrap it with `ImmutableCollectionsMarshal.AsImmutableArray(array)`, which does
-  not copy it. Initialize an `ImmutableArray<T>` property to `[]`, because enumerating
-  `default(ImmutableArray<T>)` throws. Some merged members, such as `CookieStore.GetAllAsync()`,
-  still return `IReadOnlyList<T>` until a later change. Do not copy them.
+  `IReadOnlyList<CookieListItem>`.
+- Map a returned `sequence<T>` or `FrozenArray<T>` to `IReadOnlyList<T>`, and a `sequence<T>`
+  parameter to `IEnumerable<T>`. Do not use arrays, `List<T>`, or `ImmutableArray<T>`. This follows
+  the API conventions, and newer Blazor APIs such as `InputFileChangeEventArgs.GetMultipleFiles()`
+  also return `IReadOnlyList<T>`. Deserialize the value as `T[]` and return it.
+- `ImmutableArray<T>` breaks in a trimmed WebAssembly app. When JS interop deserializes one, for
+  example as a property of an event, System.Text.Json looks up `ImmutableArray.CreateRange` by
+  reflection, the trimmer has removed it, and the call throws `NotSupportedException`.
 - Do not wrap values in value objects or .NET types such as `DateTimeOffset` or `TimeSpan`.
 - JavaScript numbers lose precision above 2^53, so a `long` value can come back changed. Accept
   this, and do not add checks or workarounds for it.
@@ -200,9 +199,9 @@ Web IDL overloads become .NET overloads. Cookie Store has `getAll(USVString name
 `getAll(optional CookieStoreGetOptions options = {})`.
 
 ```csharp
-public ValueTask<ImmutableArray<CookieListItem>> GetAllAsync();
-public ValueTask<ImmutableArray<CookieListItem>> GetAllAsync(string name);
-public ValueTask<ImmutableArray<CookieListItem>> GetAllAsync(CookieStoreGetOptions options);
+public ValueTask<IReadOnlyList<CookieListItem>> GetAllAsync();
+public ValueTask<IReadOnlyList<CookieListItem>> GetAllAsync(string name);
+public ValueTask<IReadOnlyList<CookieListItem>> GetAllAsync(CookieStoreGetOptions options);
 ```
 
 - Map an optional dictionary parameter whose default is `{}` to an overload without that

@@ -1,8 +1,6 @@
 // Licensed to the .NET Foundation under one or more agreements.
 // The .NET Foundation licenses this file to you under the MIT license.
 
-using System.Collections.Immutable;
-using System.Runtime.InteropServices;
 using Microsoft.JSInterop;
 
 namespace Microsoft.AspNetCore.Components.Platform;
@@ -38,13 +36,11 @@ public sealed class Navigator : IInternalAsyncDisposal
     /// Gets the languages that the user prefers, with the most preferred language first.
     /// </summary>
     /// <returns>The language tags, such as <c>"en-US"</c>.</returns>
-    public async ValueTask<ImmutableArray<string>> GetLanguagesAsync()
+    public async ValueTask<IReadOnlyList<string>> GetLanguagesAsync()
     {
         var navigator = await GetReferenceAsync().ConfigureAwait(false);
 
-        var languages = await navigator.GetValueAsync<string[]>("languages").ConfigureAwait(false);
-
-        return ImmutableCollectionsMarshal.AsImmutableArray(languages);
+        return await navigator.GetValueAsync<string[]>("languages").ConfigureAwait(false);
     }
 
     /// <summary>
